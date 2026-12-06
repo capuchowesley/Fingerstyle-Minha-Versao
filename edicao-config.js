@@ -20,6 +20,16 @@ window.EDICAO_CFG = {
     { icone: '💬', texto: 'Peça seu hino nos comentários!' }
   ],
 
+  // --- Marca d'água (símbolo do violão + nome do canal) em todo o vídeo ---
+  marca: {
+    ativo: true,
+    arquivo: 'marca.png',            // imagem do símbolo (PNG transparente)
+    texto: 'Fingerstyle CCB',        // escrito embaixo do símbolo ('' = só o símbolo)
+    posicao: 'baixo-direita',        // 'baixo-direita' | 'baixo-esquerda' | 'topo-direita' | 'topo-esquerda'
+    tamanho: 1,                      // 1 = padrão; 0.8 menor, 1.3 maior
+    opacidade: 0.92
+  },
+
   // --- Final do hino: tela de venda + seu áudio ---
   // Coloque o arquivo de voz em  audio/venda.mp3  (ou .m4a/.wav/.ogg e ajuste o nome abaixo).
   // Ele toca depois que o último compasso termina e a gravação para sozinha quando o áudio acaba.

@@ -1,6 +1,6 @@
 // Mude este número a CADA publicação nova no GitHub (v3 -> v4 -> v5...)
-const CACHE_NAME = 'digitahinos-fingerstyle-v13';
-const CORE = ['./', './index.html', './manifest.json', './edicao.js', './edicao-config.js'];
+const CACHE_NAME = 'digitahinos-fingerstyle-v14';
+const CORE = ['./', './index.html', './manifest.json', './edicao.js', './edicao-config.js', './marca.png'];
 const EXTRA = [
   './vendor/Tone.js',
   './icon-192x192.png', './icon-512x512.png', './apple-touch-icon.png', './favicon-32x32.png',

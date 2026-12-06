@@ -124,16 +124,36 @@
     return bufLoading;
   }
 
+  // ---------- marca d'água: símbolo do violão + "Fingerstyle CCB" no canto ----------
+  var logo = null;
+  function loadLogo(){ if (logo || !C.marca || C.marca.ativo === false) return; logo = new Image(); logo.src = C.marca.arquivo || 'marca.png'; }
+  function drawMarca(c, W, H){
+    var M = C.marca; if (!M || M.ativo === false || !logo || !logo.complete || !logo.naturalWidth) return;
+    var sc = M.tamanho || 1, ih = Math.round(H * 0.075 * sc), iw = Math.round(ih * logo.naturalWidth / logo.naturalHeight);
+    var fs = Math.round(H * 0.0205 * sc), pad = Math.round(H * 0.012 * sc), gap = Math.round(H * 0.006 * sc), mg = Math.round(H * 0.022);
+    c.save(); c.font = '800 ' + fs + 'px ' + SERIF;
+    var txt = M.texto == null ? 'Fingerstyle CCB' : M.texto, tw = txt ? c.measureText(txt).width : 0;
+    var bw = Math.round(Math.max(iw, tw) + pad * 2.4), bh = Math.round(ih + (txt ? gap + fs * 1.1 : 0) + pad * 2);
+    var right = (M.posicao || 'baixo-direita').indexOf('direita') >= 0, bottom = (M.posicao || 'baixo-direita').indexOf('topo') < 0;
+    var x = right ? W - mg - bw : mg, y = bottom ? H - mg - bh : mg;
+    c.globalAlpha = M.opacidade == null ? 0.92 : M.opacidade;
+    rr(c, x, y, bw, bh, Math.round(bh * 0.16)); c.fillStyle = 'rgba(9,11,25,.9)'; c.fill();
+    c.lineWidth = Math.max(1.5, H / 540); c.strokeStyle = C.corDestaque || '#0b5fa5'; c.stroke();
+    c.drawImage(logo, x + (bw - iw) / 2, y + pad, iw, ih);
+    if (txt) { c.fillStyle = '#f4ecd6'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText(txt, x + bw / 2, y + pad + ih + gap + fs * 0.85); }
+    c.restore();
+  }
+
   // ---------- API usada pelo index.html ----------
   R.start = function(o){          // o: {canvas, dest, raw, onFinish}
     ended = false; outro = null; snap = null; cv = o.canvas; ctx = cv.getContext('2d'); onFinish = o.onFinish;
     t0 = performance.now(); R.raw = o.raw; R.dest = o.dest; R.on = R.enabled;
-    if (R.on) { bufLoading = null; loadAudio(o.raw); }
+    if (R.on) { bufLoading = null; loadAudio(o.raw); loadLogo(); }
   };
   R.draw = function(){
     if (!R.on || !cv) return; var W = cv.width, H = cv.height, now = performance.now(), t = (now - t0) / 1000;
-    if (outro) { drawOutro(ctx, W, H, (now - outro.t) / 1000); return; }
-    drawTitle(ctx, W, H, t); drawCta(ctx, W, H, t);
+    if (outro) { drawOutro(ctx, W, H, (now - outro.t) / 1000); drawMarca(ctx, W, H); return; }
+    drawTitle(ctx, W, H, t); drawCta(ctx, W, H, t); drawMarca(ctx, W, H);
   };
   R.onEnd = function(){           // chamado quando o hino chega ao fim durante a gravação
     if (!R.on || outro || !cv) return false;
